@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Fairbid.in</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/navbar.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body class="dashboard-page">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <h1 class="logo-text">Fairbid.in</h1>
+    </div>
+    <div class="navbar-center">
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search auctions..." />
+      </div>
+    </div>
+    <div class="navbar-right">
+      <a href="admin.html" id="create-auction-btn" class="btn btn-primary" style="display: none; padding: 6px 12px; height: auto;">Create Auction</a>
+      <div class="balance-pill">Balance: ₹ 1000</div>
+      <div class="user-dropdown-container" id="user-dropdown-toggle">
+        <div class="user-profile">
+          <div class="user-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <span id="username-display">Loading...</span>
+          <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        
+        <div class="user-dropdown-menu" id="user-dropdown-menu">
+          <div class="dropdown-header mobile-only-name">
+            <span id="dropdown-username">Loading...</span>
+          </div>
+          <a href="admin.html" id="mobile-create-auction-btn" class="dropdown-item" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Create Auction
+          </a>
+          <a href="user-info.html" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Profile Settings
+          </a>
+          <button id="logout-btn" class="dropdown-item text-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <!-- Categories -->
+    <section class="categories-section">
+      <div class="categories-scroll">
+        <button class="category-pill active" data-category="all">All</button>
+        <button class="category-pill" data-category="Electronics">Electronics</button>
+        <button class="category-pill" data-category="Art">Art</button>
+        <button class="category-pill" data-category="Vehicles">Vehicles</button>
+        <button class="category-pill" data-category="Collectibles">Collectibles</button>
+        <button class="category-pill" data-category="Fashion">Fashion</button>
+        <button class="category-pill" data-category="ended" style="background-color: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1;">Ended Auctions</button>
+        <button class="category-pill winning-history-btn" data-category="winning_history" style="margin-left: auto; border-color: #F59E0B; color: #D97706; background: #FEF3C7; font-weight: 600;">🏆 Winning History</button>
+      </div>
+    </section>
+
+    <!-- Auction Feed -->
+    <section class="auction-feed">
+      <h2 class="section-heading">Live Auctions</h2>
+      <div id="loading-spinner" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading auctions...</p>
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <p>No auctions live right now.</p>
+      </div>
+      <div class="grid-container" id="products-grid">
+        <!-- Product Cards will be injected here -->
+      </div>
+    </section>
+  </main>
+</body>
+</html>

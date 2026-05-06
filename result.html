@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Result | Fairbid.in</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/navbar.js"></script>
+  <script type="module" src="js/result.js"></script>
+</head>
+
+<body class="dashboard-page">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <a href="dashboard.html" class="back-link" title="Back to Dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+    </div>
+    <div class="navbar-right">
+      <a href="admin.html" id="create-auction-btn" class="btn btn-primary"
+        style="display: none; padding: 6px 12px; height: auto;">Create Auction</a>
+      <div class="balance-pill">Balance: ₹ 1000</div>
+      <div class="user-dropdown-container" id="user-dropdown-toggle">
+        <div class="user-profile">
+          <div class="user-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <span id="username-display">Loading...</span>
+          <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <div class="user-dropdown-menu" id="user-dropdown-menu">
+          <div class="dropdown-header mobile-only-name">
+            <span id="dropdown-username">Loading...</span>
+          </div>
+          <a href="admin.html" id="mobile-create-auction-btn" class="dropdown-item" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Create Auction
+          </a>
+          <a href="user-info.html" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
+            Profile Settings
+          </a>
+          <button id="logout-btn" class="dropdown-item text-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main result-main">
+    <div id="loading-overlay" class="loading-state">
+      <div class="spinner"></div>
+      <p>Calculating final results...</p>
+    </div>
+
+    <div id="result-container" class="result-container" style="display: none;">
+      <h1 class="result-heading">Auction Winner</h1>
+
+      <!-- Winner Card -->
+      <div class="winner-card">
+        <div class="confetti-bg"></div>
+        <div class="winner-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </div>
+        <h2 class="winner-name glow-effect" id="winner-name">Loading...</h2>
+        <p class="winner-uid" id="winner-uid">User ID: ---</p>
+
+        <div class="winning-bid">
+          <span class="winning-label">Final Winning Bid</span>
+          <span class="winning-amount" id="winning-amount">₹ 0</span>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="result-stats">
+        <div class="stat-box">
+          <img id="prod-image" src="" alt="Product" class="stat-image" />
+          <div class="stat-info">
+            <h3 id="prod-name">Product Name</h3>
+            <p>Auction Ended</p>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <h3 id="total-bids">0</h3>
+            <p>Total Bids Placed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Flow -->
+      <div class="checkout-section" style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <button id="checkout-btn" class="btn btn-primary btn-large" style="flex: 1;">
+          <span class="btn-text">Check Out</span>
+        </button>
+        <button id="download-log-btn" class="btn btn-large" style="flex: 1; background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; display: none;">
+          <span class="btn-text">📄 Download Fairness Log (.txt)</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+</body>
+
+</html>

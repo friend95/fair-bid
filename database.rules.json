@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "users": {
+      "$userId": {
+        ".read": "$userId === auth.uid",
+        ".write": "$userId === auth.uid && newData.exists()",
+        "role": {
+          ".validate": "!data.exists() ? newData.val() === 'user' : newData.val() === data.val()"
+        },
+        "balance": {
+          ".validate": "!data.exists() || newData.val() === data.val()"
+        },
+        "hasCustomPassword": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "products": {
+      ".read": true,
+      "$productId": {
+        ".write": "auth != null && (root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'auctioneer')",
+        "bids": {
+          "$bidId": {
+            ".write": "auth != null"
+          }
+        }
+      }
+    }
+  }
+}
