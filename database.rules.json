@@ -18,7 +18,7 @@
     "products": {
       ".read": true,
       "$productId": {
-        ".write": "auth != null && (root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'auctioneer')",
+        ".write": "auth != null",
         "bids": {
           "$bidId": {
             ".write": "auth != null"
