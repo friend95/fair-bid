@@ -123,9 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentImageUrls.length > 1) {
           if (imageNav) imageNav.style.display = 'flex';
           renderImageIndicators();
+          startAutoSlide();
         } else {
           if (imageNav) imageNav.style.display = 'none';
           if (imageIndicators) imageIndicators.style.display = 'none';
+          if (carouselAutoSlideInterval) clearInterval(carouselAutoSlideInterval);
         }
       }
 
@@ -171,21 +173,41 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Carousel Logic
+  let carouselAutoSlideInterval = null;
+
+  function nextImage() {
+    if (currentImageUrls.length <= 1) return;
+    currentImageIndex = (currentImageIndex + 1) % currentImageUrls.length;
+    prodImage.src = currentImageUrls[currentImageIndex];
+    renderImageIndicators();
+  }
+
+  function startAutoSlide() {
+    if (carouselAutoSlideInterval) clearInterval(carouselAutoSlideInterval);
+    carouselAutoSlideInterval = setInterval(nextImage, 3500);
+  }
+
+  function resetAutoSlide() {
+    if (carouselAutoSlideInterval) {
+      clearInterval(carouselAutoSlideInterval);
+      startAutoSlide();
+    }
+  }
+
   if (prevImgBtn) {
     prevImgBtn.addEventListener('click', () => {
       if (currentImageUrls.length <= 1) return;
       currentImageIndex = (currentImageIndex - 1 + currentImageUrls.length) % currentImageUrls.length;
       prodImage.src = currentImageUrls[currentImageIndex];
       renderImageIndicators();
+      resetAutoSlide();
     });
   }
 
   if (nextImgBtn) {
     nextImgBtn.addEventListener('click', () => {
-      if (currentImageUrls.length <= 1) return;
-      currentImageIndex = (currentImageIndex + 1) % currentImageUrls.length;
-      prodImage.src = currentImageUrls[currentImageIndex];
-      renderImageIndicators();
+      nextImage();
+      resetAutoSlide();
     });
   }
 

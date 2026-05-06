@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadingOverlay = document.getElementById('loading-overlay');
   const resultContainer = document.getElementById('result-container');
-  
+
   const winnerNameEl = document.getElementById('winner-name');
   const winnerUidEl = document.getElementById('winner-uid');
   const winningAmountEl = document.getElementById('winning-amount');
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = snapshot.val();
       auctionData = data; // store globally for log generation
       productName = data.productName;
-      
+
       // Update basic product details
       prodImageEl.src = data.imageUrl || '';
       prodNameEl.textContent = productName;
@@ -82,13 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Extract Winner's Name from Public Ledger to bypass Database Security Rules
         let winnerName = "Anonymous User";
         if (data.bids) {
-          const bidsArray = Object.keys(data.bids).map(k => data.bids[k]).sort((a,b) => a.timestamp - b.timestamp);
+          const bidsArray = Object.keys(data.bids).map(k => data.bids[k]).sort((a, b) => a.timestamp - b.timestamp);
           if (bidsArray.length > 0) {
             winnerName = bidsArray[bidsArray.length - 1].bidderName || "Anonymous User";
           }
         }
         winnerNameEl.textContent = winnerName;
-        
+
         // Mask the User ID for Privacy
         const maskedId = winnerId.length > 5 ? winnerId.slice(-5) : winnerId;
         winnerUidEl.textContent = `User ID: *****${maskedId}`;
@@ -146,11 +146,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const creationTime = new Date(auctionData.createdAt).toLocaleString();
       const endTime = auctionData.endTime ? new Date(auctionData.endTime).toLocaleString() : "Unknown";
-      
+
       let logContent = `========================================================\n`;
-      logContent += `         FAIRBID.IN - OFFICIAL FAIRNESS LOG\n`;
+      logContent += `         Fair-bid.in - OFFICIAL FAIRNESS LOG\n`;
       logContent += `========================================================\n\n`;
-      
+
       logContent += `[AUCTION DETAILS]\n`;
       logContent += `Product Name  : ${auctionData.productName}\n`;
       logContent += `Category      : ${auctionData.category || 'N/A'}\n`;
@@ -193,13 +193,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Create Blob and trigger download
       const blob = new Blob([logContent], { type: 'text/plain' });
       const url = window.URL.createObjectURL(blob);
-      
+
       const a = document.createElement('a');
       a.href = url;
       a.download = `Fairness_Log_${auctionData.productName.replace(/\\s+/g, '_')}.txt`;
       document.body.appendChild(a);
       a.click();
-      
+
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     });

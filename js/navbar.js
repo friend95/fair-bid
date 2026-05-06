@@ -2,6 +2,34 @@ import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { ref, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
+// Typing Animation Loop for Dashboard
+let typingTimeout = null;
+function startTypingAnimation(element, text) {
+  if (typingTimeout) clearTimeout(typingTimeout);
+  let i = 0;
+  let isDeleting = false;
+
+  function loop() {
+    // Industry finish: realistic human-like typing speed variation
+    let currentSpeed = isDeleting ? 30 : 80 + Math.random() * 60;
+
+    if (!isDeleting && i <= text.length) {
+      element.innerHTML = text.substring(0, i) + '<span class="type-cursor">|</span>';
+      i++;
+    } else if (isDeleting && i >= 0) {
+      element.innerHTML = text.substring(0, i) + '<span class="type-cursor">|</span>';
+      i--;
+    } else {
+      isDeleting = !isDeleting;
+      // Pause longer when text is fully typed, shorter when deleted
+      currentSpeed = isDeleting ? 3500 : 800;
+    }
+    
+    typingTimeout = setTimeout(loop, currentSpeed);
+  }
+  loop();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const usernameDisplay = document.getElementById('username-display');
   const balancePill = document.querySelector('.balance-pill');
@@ -46,6 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (snapshot.exists()) {
           const userData = snapshot.val();
           if (usernameDisplay) usernameDisplay.textContent = userData.name || 'User';
+          
+          const dashboardGreeting = document.getElementById('dashboard-greeting');
+          if (dashboardGreeting) {
+            const nameToType = userData.name || 'User';
+            dashboardGreeting.innerHTML = `Welcome back, <span id="typing-name" class="highlight-name"></span>`;
+            const typingElement = document.getElementById('typing-name');
+            startTypingAnimation(typingElement, nameToType);
+          }
           
           const dropdownUsername = document.getElementById('dropdown-username');
           if (dropdownUsername) dropdownUsername.textContent = userData.name || 'User';

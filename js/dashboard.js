@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   let globalTimerInterval = null;
+  let dashboardCarouselInterval = null;
 
   // Dropdown & Logout logic has been moved to js/navbar.js
 
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const productsData = snapshot.val();
         const productKeys = Object.keys(productsData);
         allProducts = productKeys.map(key => ({ id: key, ...productsData[key] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        updateLiveCount();
         applyFiltersAndRender();
       } else {
         // No products found
@@ -51,6 +53,13 @@ document.addEventListener('DOMContentLoaded', () => {
       emptyState.style.display = 'flex';
       emptyState.querySelector('p').textContent = "Failed to load auctions.";
     }
+  }
+
+  function updateLiveCount() {
+    const now = getRealTime();
+    const liveProducts = allProducts.filter(p => p.status !== 'completed' && (!p.endTime || now < p.endTime));
+    const liveCountEl = document.getElementById('live-count');
+    if (liveCountEl) liveCountEl.textContent = liveProducts.length;
   }
 
   function applyFiltersAndRender() {
@@ -108,21 +117,22 @@ document.addEventListener('DOMContentLoaded', () => {
     return div.innerHTML;
   }
 
-  // 3. Render Products
-  function renderProductsArray(productsArray) {
-    productsGrid.innerHTML = ''; // Clear grid
+  // 3. Render Array to DOM
+  function renderProductsArray(products) {
+    productsGrid.innerHTML = '';
     
-    if (productsArray.length === 0) {
+    if (products.length === 0) {
       emptyState.style.display = 'flex';
       return;
-    } else {
-      emptyState.style.display = 'none';
     }
 
-    productsArray.forEach(product => {
+    products.forEach((product, index) => {
       const card = document.createElement('a');
-      card.href = `bidding.html?id=${encodeURIComponent(product.id)}`;
+      card.href = `bidding.html?id=${product.id}`;
       card.className = 'auction-card';
+      
+      // Add cascade delay staggered animation, cap at 0.5s so long lists don't take forever
+      card.style.animationDelay = `${Math.min(index * 0.06, 0.5)}s`;
 
       // Format Price (Use current price if available)
       const formattedPrice = new Intl.NumberFormat('en-IN', {
@@ -147,9 +157,25 @@ document.addEventListener('DOMContentLoaded', () => {
       const safeName = escapeHtml(product.productName) || 'Unnamed Product';
       const safeImageUrl = encodeURI(product.imageUrl || '');
 
+      // Parse all images for the carousel
+      const imagesArray = product.imageUrls || (product.imageUrl ? [product.imageUrl] : []);
+      // Pre-encode the array to safely store it in the DOM data attribute
+      const imagesJson = JSON.stringify(imagesArray.map(url => encodeURI(url))).replace(/"/g, '&quot;');
+      const showCarousel = imagesArray.length > 1;
+
       card.innerHTML = `
-        <div class="card-image-wrapper">
-          <img src="${safeImageUrl}" alt="${safeName}" class="card-image" loading="lazy" />
+        <div class="card-image-wrapper card-carousel" data-images="${imagesJson}" data-current-index="0">
+          <img src="${imagesArray[0] ? encodeURI(imagesArray[0]) : safeImageUrl}" alt="${safeName}" class="card-image carousel-img" loading="lazy" />
+          ${showCarousel ? `
+          <div class="card-image-nav">
+            <button class="card-nav-btn prev-btn" aria-label="Previous image">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="card-nav-btn next-btn" aria-label="Next image">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          ` : ''}
           <div class="card-timer-badge ${isEnded ? 'ending' : ''}" data-starttime="${product.startTime || ''}" data-endtime="${product.endTime || ''}" data-status="${escapeHtml(product.status || '')}">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <span class="timer-text">${isEnded ? 'Ended' : 'Calculating...'}</span>
@@ -210,6 +236,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   setupFilters();
+
+  // Carousel Event Delegation
+  productsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.card-nav-btn');
+    if (!btn) return;
+    
+    e.preventDefault(); // Stop navigating to bidding page
+    e.stopPropagation();
+
+    const carousel = btn.closest('.card-carousel');
+    if (!carousel) return;
+
+    const imgEl = carousel.querySelector('.carousel-img');
+    const imagesRaw = carousel.getAttribute('data-images');
+    if (!imagesRaw || !imgEl) return;
+
+    try {
+      const images = JSON.parse(imagesRaw);
+      let currentIndex = parseInt(carousel.getAttribute('data-current-index'), 10) || 0;
+
+      if (btn.classList.contains('prev-btn')) {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+      } else {
+        currentIndex = (currentIndex + 1) % images.length;
+      }
+
+      carousel.setAttribute('data-current-index', currentIndex);
+      imgEl.src = images[currentIndex];
+    } catch (err) {
+      console.error('Error parsing carousel images:', err);
+    }
+  });
 
   // Trigger fetch
   fetchProducts();
@@ -275,6 +333,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1000);
   }
 
-  // Start the timers loop immediately
+  // Auto-Slide Image Carousels
+  function startDashboardCarousels() {
+    if (dashboardCarouselInterval) clearInterval(dashboardCarouselInterval);
+    
+    dashboardCarouselInterval = setInterval(() => {
+      const carousels = document.querySelectorAll('.card-carousel');
+      carousels.forEach(carousel => {
+        const imagesRaw = carousel.getAttribute('data-images');
+        if (!imagesRaw) return;
+        
+        try {
+          const images = JSON.parse(imagesRaw);
+          if (images.length > 1) {
+            const imgEl = carousel.querySelector('.carousel-img');
+            let currentIndex = parseInt(carousel.getAttribute('data-current-index'), 10) || 0;
+            
+            currentIndex = (currentIndex + 1) % images.length;
+            carousel.setAttribute('data-current-index', currentIndex);
+            if(imgEl) imgEl.src = images[currentIndex];
+          }
+        } catch(e) {}
+      });
+    }, 3500); // Loop every 3.5 seconds
+  }
+
+  // Start the loops immediately
   startDashboardTimers();
+  startDashboardCarousels();
 });

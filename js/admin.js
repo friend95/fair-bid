@@ -1,6 +1,6 @@
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { ref, push, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import { ref, push, set, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 // -- UI Helpers --
 const showError = (msg) => {
@@ -64,11 +64,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pre-fill owner ID if user is authenticated
-  onAuthStateChanged(auth, (user) => {
+  // Pre-fill owner ID if user is authenticated and set dynamic title
+  onAuthStateChanged(auth, async (user) => {
     if (user) {
       if (ownerIdInput && !ownerIdInput.value) {
         ownerIdInput.value = user.uid;
+      }
+      
+      // Dynamic Title based on role
+      try {
+        const userRef = ref(db, 'users/' + user.uid);
+        const snapshot = await get(userRef);
+        if (snapshot.exists()) {
+          const role = snapshot.val().role;
+          const dashboardTitle = document.getElementById('dashboard-title');
+          if (dashboardTitle) {
+            if (role === 'auctioneer') {
+              dashboardTitle.textContent = 'Auctioneer Dashboard';
+            } else if (role === 'admin') {
+              dashboardTitle.textContent = 'Admin Dashboard';
+            } else {
+              dashboardTitle.textContent = 'Dashboard';
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Error fetching role for title:", err);
       }
     }
   });

@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Fairbid.in</title>
+  <title>Admin Dashboard | Fair-bid.in</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/firebase-config.js"></script>
   <script type="module" src="js/navbar.js"></script>
   <script type="module" src="js/admin.js"></script>
 </head>
+
 <body class="dashboard-page">
   <!-- Navbar -->
   <header class="navbar">
     <div class="navbar-left">
       <a href="dashboard.html" class="back-link" title="Back to Dashboard">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
       </a>
     </div>
     <div class="navbar-right">
@@ -22,31 +28,48 @@
       <div class="user-dropdown-container" id="user-dropdown-toggle">
         <div class="user-profile">
           <div class="user-avatar">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </div>
           <span id="username-display">Loading...</span>
-          <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </div>
-        
+
         <div class="user-dropdown-menu" id="user-dropdown-menu">
           <div class="dropdown-header mobile-only-name">
             <span id="dropdown-username">Loading...</span>
           </div>
           <a href="admin.html" id="mobile-create-auction-btn" class="dropdown-item" style="display: none;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
             Create Auction
           </a>
           <a href="user-info.html" class="dropdown-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
             Profile Settings
           </a>
           <button id="logout-btn" class="dropdown-item text-danger">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
             Log Out
           </button>
         </div>
@@ -54,12 +77,13 @@
     </div>
   </header>
   <div class="page-wrapper">
-    <div class="card card--wide">
-      <h1 class="card-heading">Admin Dashboard</h1>
+    <div class="card card--wide" style="width: 100%; max-width: 900px;">
+      <h1 class="card-heading" id="dashboard-title">Dashboard</h1>
       <p class="card-subheading">Create new auction product</p>
-      
+
       <div id="error-msg" class="error-message">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -67,7 +91,8 @@
         <span id="error-text">An error occurred</span>
       </div>
       <div id="success-msg" class="success-message">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
           <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
@@ -75,89 +100,143 @@
       </div>
 
       <form id="product-form">
-        <div class="form-group">
-          <label class="form-label">Product Name</label>
-          <input type="text" id="productName" class="form-input" required placeholder="e.g. Vintage Camera" />
-        </div>
-        
-        <div class="form-group">
-          <label class="form-label">Description</label>
-          <textarea id="description" class="form-input" required placeholder="Detailed description..." rows="3"></textarea>
-        </div>
 
-        <div class="form-row">
+        <div class="form-section">
+          <h3 class="section-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Basic Details
+          </h3>
           <div class="form-group">
-            <label class="form-label">Base Price (₹)</label>
-            <input type="number" id="basePrice" class="form-input" required placeholder="0.00" min="0" step="0.01" />
+            <label class="form-label">Product Name</label>
+            <input type="text" id="productName" class="form-input" required placeholder="e.g. Vintage Camera" />
           </div>
+
           <div class="form-group">
-            <label class="form-label">Pre-Launch Time</label>
-            <div style="display: flex; gap: 8px;">
-              <input type="number" id="launchTime" class="form-input" required value="1" min="1" step="1" style="flex: 1;" />
-              <select id="launchTimeUnit" class="form-select" style="flex: 1;">
-                <option value="minutes">Minutes</option>
-                <option value="seconds">Seconds</option>
+            <label class="form-label">Description</label>
+            <textarea id="description" class="form-input" required placeholder="Detailed description..."
+              rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select id="category" class="form-select" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Art">Art</option>
+                <option value="Vehicles">Vehicles</option>
+                <option value="Collectibles">Collectibles</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Other">Other</option>
               </select>
             </div>
-          </div>
-        </div>
-
-        <!-- Group Auction Toggle -->
-        <div class="form-group" style="margin-top: 16px; margin-bottom: 24px; padding: 16px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-focus);">
-          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; color: var(--primary-hover);">
-            <input type="checkbox" id="isGroupAuction" style="width: 18px; height: 18px; cursor: pointer;" />
-            Is this a Group / Bundle Auction?
-          </label>
-          <div id="groupAuctionFields" style="display: none; margin-top: 16px;">
             <div class="form-group">
-              <label class="form-label">Lot Size (Number of Items)</label>
-              <input type="number" id="lotSize" class="form-input" placeholder="e.g. 5" min="2" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Items Included</label>
-              <textarea id="bundleDetails" class="form-input" placeholder="List the items included in this bundle..." rows="3"></textarea>
+              <label class="form-label">Owner ID</label>
+              <input type="text" id="ownerId" class="form-input" required placeholder="User UID" />
             </div>
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Category</label>
-            <select id="category" class="form-select" required>
-              <option value="" disabled selected>Select Category</option>
-              <option value="Electronics">Electronics</option>
-              <option value="Art">Art</option>
-              <option value="Vehicles">Vehicles</option>
-              <option value="Collectibles">Collectibles</option>
-              <option value="Fashion">Fashion</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Owner ID</label>
-            <input type="text" id="ownerId" class="form-input" required placeholder="User UID" />
+        <div class="form-section">
+          <h3 class="section-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Pricing & Timing
+          </h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Base Price (₹)</label>
+              <input type="number" id="basePrice" class="form-input" required placeholder="0.00" min="0" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pre-Launch Time</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="number" id="launchTime" class="form-input" required value="1" min="1" step="1"
+                  style="flex: 1;" />
+                <select id="launchTimeUnit" class="form-select" style="flex: 1;">
+                  <option value="minutes">Minutes</option>
+                  <option value="seconds">Seconds</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
 
-        
-        <div class="form-group file-upload-group">
-          <label class="form-label">Upload Images (Max: 10 files, 5MB each)</label>
-          <div class="file-upload-wrapper">
-             <input type="file" id="imageFiles" class="file-input" accept="image/*" multiple required />
-             <div class="file-upload-display">
+        <div class="form-section">
+          <h3 class="section-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+              </path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            Bundle Settings
+          </h3>
+          <!-- Group Auction Toggle -->
+          <div class="form-group">
+            <label class="toggle-switch-wrapper">
+              <div class="toggle-switch">
+                <input type="checkbox" id="isGroupAuction" />
+                <span class="toggle-slider"></span>
+              </div>
+              Is this a Group / Bundle Auction?
+            </label>
+
+            <div id="groupAuctionFields"
+              style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border);">
+              <div class="form-group">
+                <label class="form-label">Lot Size (Number of Items)</label>
+                <input type="number" id="lotSize" class="form-input" placeholder="e.g. 5" min="2" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Items Included</label>
+                <textarea id="bundleDetails" class="form-input" placeholder="List the items included in this bundle..."
+                  rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="section-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Media
+          </h3>
+          <div class="form-group file-upload-group">
+            <label class="form-label">Upload Images (Max: 10 files, 5MB each)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="imageFiles" class="file-input" accept="image/*" multiple required />
+              <div class="file-upload-display">
                 <span class="file-upload-text">Choose images (Max 10)</span>
-             </div>
-          </div>
-          <div class="image-preview-container" id="imagePreviewContainer" style="display: none; gap: 8px; flex-wrap: wrap; margin-top: 12px; border: none; max-width: none;">
-             <!-- Previews will be injected here -->
+              </div>
+            </div>
+            <div class="image-preview-container" id="imagePreviewContainer"
+              style="display: none; gap: 8px; flex-wrap: wrap; margin-top: 12px; border: none; max-width: none;">
+              <!-- Previews will be injected here -->
+            </div>
           </div>
         </div>
 
-        <button type="submit" id="upload-btn" class="btn btn-primary" style="margin-top: 12px;">
+        <button type="submit" id="upload-btn" class="btn btn-primary" style="margin-top: 12px; padding: 16px;">
           <span class="btn-text">Upload new product</span>
         </button>
       </form>
     </div>
   </div>
 </body>
+
 </html>
